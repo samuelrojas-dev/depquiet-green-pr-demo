@@ -1,0 +1,23 @@
+# depquiet: one pull request with the security fixes that resolve together,
+# and a dashboard issue with what is left and why.
+# Docs: https://github.com/samuelrojas-dev/depquiet/blob/main/docs/ci.md
+name: depquiet
+on:
+  schedule:
+    - cron: "9 6 * * 1"   # Mondays
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: samuelrojas-dev/depquiet@v0
+        with:
+          fix-pr: "true"
+          dashboard: "true"
+          fail-on-action: "false"
+          fix-pr-test: "mypy && pytest -x -q"   # a fix that breaks it stays out
