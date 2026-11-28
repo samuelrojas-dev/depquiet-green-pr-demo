@@ -32,7 +32,31 @@ with the rest.
 
 ## Results
 
-Filled in from the real runs once they happen.
+Real runs, November 28, 2026.
+
+**depquiet, [pull request #2](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/2):**
+one pull request for the three advisories, checked with `mypy && pytest -x -q` on a copy
+before it was opened. It found that urwid 4.0.7, the advisory's fix, breaks mypy, and took
+4.2.5, the newest release `urwid<5` allows, which passes. Only `uv.lock` changes. CI: green.
+
+| Package | From | To |
+|---|---|---|
+| idna | 3.11 | 3.15 |
+| pygments | 2.19.2 | 2.20.0 |
+| urwid | 3.0.3 | 4.2.5 (4.0.7 breaks mypy) |
+
+**Dependabot version updates:** one pull request per package, each to the newest release:
+[pygments 2.21.0](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/1),
+[idna 3.20](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/3) and
+[urwid 5.2.1](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/5), which widens
+`urwid<5` to `<6`. CI: green on all three; urwid 5 does not break mypy here.
+
+**Dependabot security updates:** GitHub's documentation says they move a dependency "to the
+minimum version that includes the patch", which for urwid is 4.0.7. This section gets the
+link once that pull request exists.
+
+**depquiet's first run**, before 0.65.0, left urwid out because 4.0.7 broke mypy: it did
+not try a newer release. That is fixed; the pull request above is the second run.
 
 urwid's advisory (CVE-2026-103022) is in `urwid/display/web.py`, which this app never
 imports, so leaving urwid at 3.0.3 costs nothing here.
