@@ -22,7 +22,7 @@ errors, the Windows tests and the standalone builds
 |---|---|
 | `app.py`, `tests/` | the app and its tests |
 | `.github/workflows/ci.yml` | CI: `mypy` and `pytest` on every push and pull request |
-| `.github/dependabot.yml` | Dependabot version updates for `uv.lock` |
+| `.github/dependabot.yml` | Dependabot version updates for `uv.lock` (security updates are on in the repository settings) |
 | `.github/workflows/depquiet.yml` | written by `depquiet init --github`: a weekly fix pull request, with `fix-pr-test: "mypy && pytest -x -q"` |
 
 [depquiet](https://github.com/samuelrojas-dev/depquiet) runs that command on a copy of the
@@ -33,6 +33,10 @@ with the rest.
 ## Results
 
 Real runs, November 28, 2026.
+
+`main` has the vulnerable lock again: a revert of pull request #2, so that Dependabot
+security updates open their pull request on the same state depquiet started from.
+depquiet's fixed lock is the one in #2.
 
 **depquiet, [pull request #2](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/2):**
 one pull request for the three advisories, checked with `mypy && pytest -x -q` on a copy
@@ -52,8 +56,8 @@ before it was opened. It found that urwid 4.0.7, the advisory's fix, breaks mypy
 `urwid<5` to `<6`. CI: green on all three; urwid 5 does not break mypy here.
 
 **Dependabot security updates:** GitHub's documentation says they move a dependency "to the
-minimum version that includes the patch", which for urwid is 4.0.7. This section gets the
-link once that pull request exists.
+minimum version that includes the patch", which for urwid is 4.0.7. Turned on November 28;
+this section gets the link and the CI result once that pull request exists.
 
 **depquiet's first run**, before 0.65.0, left urwid out because 4.0.7 broke mypy: it did
 not try a newer release. That is fixed; the pull request above is the second run.
