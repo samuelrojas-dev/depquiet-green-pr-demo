@@ -3,7 +3,7 @@ name = "depquiet-green-pr-demo"
 version = "0.1.0"
 description = "A console app that uses urwid the way mitmproxy does, with vulnerable dependencies locked."
 requires-python = ">=3.12"
-dependencies = ["urwid>=3,<5", "idna>=3", "pygments>=2"]
+dependencies = ["urwid>=3,<6", "idna>=3", "pygments>=2"]
 
 [dependency-groups]
 dev = ["mypy==1.20.2", "pytest>=8"]
