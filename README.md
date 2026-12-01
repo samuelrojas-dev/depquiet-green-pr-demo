@@ -32,11 +32,12 @@ with the rest.
 
 ## Results
 
-Real runs, November 28, 2026.
+Real runs, November 28 to December 1, 2026.
 
-`main` has the vulnerable lock again: a revert of pull request #2, so that Dependabot
-security updates open their pull request on the same state depquiet started from.
-depquiet's fixed lock is the one in #2.
+`main` has the vulnerable lock again (a revert of pull request #2), to see what Dependabot
+security updates do from the state depquiet started from.
+[Pull request #6](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/6) is
+depquiet's plan on that state, the same as #2. CI: green.
 
 **depquiet, [pull request #2](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/2):**
 one pull request for the three advisories, checked with `mypy && pytest -x -q` on a copy
@@ -55,12 +56,25 @@ before it was opened. It found that urwid 4.0.7, the advisory's fix, breaks mypy
 [urwid 5.2.1](https://github.com/samuelrojas-dev/depquiet-green-pr-demo/pull/5), which widens
 `urwid<5` to `<6`. CI: green on all three; urwid 5 does not break mypy here.
 
-**Dependabot security updates:** GitHub's documentation says they move a dependency "to the
-minimum version that includes the patch", which for urwid is 4.0.7. Turned on November 28;
-this section gets the link and the CI result once that pull request exists.
+**Dependabot security updates:** turned on November 28. They opened no pull request. Each
+alert linked to the open version update instead: the urwid alert said "Merging this pull
+request would fix 1 Dependabot alert" about #5 (urwid 5.2.1). After #1, #3 and #5 were
+closed, nothing new was opened in three days, and the alert still points to the closed #5.
+So on this repository, Dependabot's answer to the urwid advisory is urwid 5.2.1, a new major
+version, with the requirement widened from `<5` to `<6`. GitHub's documentation says security
+updates move a dependency "to the minimum version that includes the patch" (4.0.7); that
+pull request never appeared here, so its CI result is unknown.
 
 **depquiet's first run**, before 0.65.0, left urwid out because 4.0.7 broke mypy: it did
 not try a newer release. That is fixed; the pull request above is the second run.
 
-urwid's advisory (CVE-2026-103022) is in `urwid/display/web.py`, which this app never
-imports, so leaving urwid at 3.0.3 costs nothing here.
+urwid's advisory (CVE-2026-103022) is fixed in `urwid/display/web.py`, which this app never
+loads, so leaving urwid at 3.0.3 costs nothing here. depquiet 0.66.0 shows it with
+`--fix-evidence`, from the fix commit and the installed packages:
+
+```console
+🟢 fix changes urwid/display/web.py: your code imports urwid, which does not load
+   urwid.display.web; only using urwid.display.web or urwid.web_display would, and nothing does.
+```
+
+Checked by running it: after `import app`, `urwid.display.web` is not in `sys.modules`.
