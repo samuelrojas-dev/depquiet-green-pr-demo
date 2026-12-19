@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -35,7 +35,7 @@ dev = [
 requires-dist = [
     { name = "idna", specifier = ">=3" },
     { name = "pygments", specifier = ">=2" },
-    { name = "urwid", specifier = ">=3,<5" },
+    { name = "urwid", specifier = ">=3,<6" },
 ]
 
 [package.metadata.requires-dev]
@@ -281,14 +281,15 @@ wheels = [
 
 [[package]]
 name = "urwid"
-version = "3.0.3"
+version = "5.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
     { name = "wcwidth" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bb/d3/09683323e2290732a39dc92ca5031d5e5ddda56f8d236f885a400535b29a/urwid-3.0.3.tar.gz", hash = "sha256:300804dd568cda5aa1c5b204227bd0cfe7a62cef2d00987c5eb2e4e64294ed9b", size = 855817, upload-time = "2025-09-15T10:26:17.089Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f2/46/18c234693e0ead850acaecdd1675c4ac2fc7917538ee9b9c558de88f97e9/urwid-5.3.1.tar.gz", hash = "sha256:d4b776d1cd05f325ade77f3504afeab4580a6fcc57fb451b94b10fcd130521ea", size = 920345, upload-time = "2026-12-15T14:07:33.969Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/50/a35894423102d76b9b9ae011ab643d8102120c6dc420e86b16caa7441117/urwid-3.0.3-py3-none-any.whl", hash = "sha256:ede36ecc99a293bbb4b5e5072c7b7bb943eb3bed17decf89b808209ed2dead15", size = 296144, upload-time = "2025-09-15T10:26:15.38Z" },
+    { url = "https://files.pythonhosted.org/packages/72/1b/0601ce96f6a7971e8dc971b5123e0c0504fe666040a4ae081c85c39b41ff/urwid-5.3.1-py3-none-any.whl", hash = "sha256:8c11e0b50e23525805315e2c13fd6734083a6148f9cf19469991834e4bdd6dce", size = 1047641, upload-time = "2026-12-15T14:07:32.488Z" },
 ]
 
 [[package]]
